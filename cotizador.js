@@ -58,7 +58,7 @@
      Importes finales CON IVA. Copiados de /cotizador.js del sitio.
      ===================================================================== */
   var P = {
-    actualizado: '09/12/2026',
+    actualizado: '01/12/2026',
     whatsapp: '5491141577861',
     reservas: 'https://reservas.rocketroom.com.ar',
     iva: 0.21,
