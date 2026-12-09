@@ -58,7 +58,7 @@
      Importes finales CON IVA. Copiados de /cotizador.js del sitio.
      ===================================================================== */
   var P = {
-    actualizado: '01/09/2026',
+    actualizado: '09/12/2026',
     whatsapp: '5491141577861',
     reservas: 'https://reservas.rocketroom.com.ar',
     iva: 0.21,
@@ -66,11 +66,11 @@
     diasUsoPaseLibre: 16,
 
     cowork: {
-      dia:   { nombre: 'Pase por día',    frec: 'Un día suelto',      accesos: 1,  precio: 32500 },
-      p4:    { nombre: 'Pack 4 accesos',  frec: '1 vez por semana',   accesos: 4,  precio: 115000 },
-      p8:    { nombre: 'Pack 8 accesos',  frec: '2 veces por semana', accesos: 8,  precio: 205000 },
-      p12:   { nombre: 'Pack 12 accesos', frec: '3 veces por semana', accesos: 12, precio: 270000 },
-      libre: { nombre: 'Pase libre',      frec: 'Todos los días',     accesos: 0,  precio: 315000 }
+      dia:   { nombre: 'Pase por día',    frec: 'Un día suelto',      accesos: 1,  precio: 34000 },
+      p4:    { nombre: 'Pack 4 accesos',  frec: '1 vez por semana',   accesos: 4,  precio: 120000 },
+      p8:    { nombre: 'Pack 8 accesos',  frec: '2 veces por semana', accesos: 8,  precio: 215000 },
+      p12:   { nombre: 'Pack 12 accesos', frec: '3 veces por semana', accesos: 12, precio: 280000 },
+      libre: { nombre: 'Pase libre',      frec: 'Todos los días',     accesos: 0,  precio: 325000 }
     },
 
     /* Cuenta de equipo en el espacio compartido. porAcceso: precio por acceso
@@ -85,10 +85,10 @@
 
     /* De menor a mayor capacidad: ese orden decide qué oficina le toca a cada equipo. */
     oficinas: {
-      of4: { nombre: 'Oficina para 4 personas', capacidad: 4, m2: '10,5', media: 99000, jornada: 156000,
-             memMedia: { 1: 270000, 2: 475000, 3: 630000 }, memJornada: { 1: 500000, 2: 860000, 3: 1140000 } },
-      of6: { nombre: 'Oficina para 6 personas', capacidad: 6, m2: '13', media: 130000, jornada: 205000,
-             memMedia: { 1: 355000, 2: 620000, 3: 830000 }, memJornada: { 1: 650000, 2: 1130000, 3: 1490000 } }
+      of4: { nombre: 'Oficina para 4 personas', capacidad: 4, m2: '10,5', media: 103000, jornada: 162000,
+             memMedia: { 1: 280000, 2: 490000, 3: 660000 }, memJornada: { 1: 520000, 2: 890000, 3: 1180000 } },
+      of6: { nombre: 'Oficina para 6 personas', capacidad: 6, m2: '13', media: 135000, jornada: 210000,
+             memMedia: { 1: 365000, 2: 640000, 3: 860000 }, memJornada: { 1: 680000, 2: 1170000, 3: 1540000 } }
     }
   };
   /* ================= FIN DEL BLOQUE DE PRECIOS ================= */
