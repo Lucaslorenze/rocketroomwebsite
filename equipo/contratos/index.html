@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contratos · Rocket Room</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceae6,#121214);--panel:light-dark(#fff,#1c1c20);--ink:light-dark(#0a0a0a,#f1f1f3);--mute:light-dark(#5d5d66,#a3a3ad);--line:light-dark(#dcdad6,#34343b);--blue:#0055ff;--field:light-dark(#f6f5f3,#25252a);--warn:light-dark(#8a4b00,#ffc070)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,3vw,48px);padding:24px max(3vw,16px);max-width:1760px;margin:0 auto;align-items:start}
+@media(max-width:980px){.app{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:22px;line-height:1.15;margin:0 0 2px}
+.sub,.hint{color:var(--mute);font-size:13px;margin:0 0 14px}.hint{margin:4px 0 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px;margin-bottom:14px}
+.panel h2{font-size:15px;margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--mute);margin:8px 0 3px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:44px}
+textarea{min-height:76px;resize:vertical}
+:is(input,select,textarea,button,a):focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 10px}
+button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:8px;position:sticky;bottom:0;padding:12px 0;background:var(--bg)}.acts button{flex:1 1 150px}
+.msg{font-size:13px;color:var(--mute);min-height:20px;margin:4px 0 0}
+.list{list-style:none;margin:8px 0 0;padding:0;max-height:300px;overflow:auto}
+.list button{width:100%;text-align:left;font-weight:400;font-size:13px;padding:9px 10px;border-width:1px 0 0;border-radius:0}
+.list button b{display:block;font-size:14px}.list button[aria-pressed=true]{background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.dias{display:flex;flex-wrap:wrap;gap:6px}
+.dias label,.chk{display:flex;align-items:center;gap:6px;margin:0;color:var(--ink);min-height:40px}
+.dias label{border:1px solid var(--line);border-radius:4px;padding:0 10px}
+.dias input,.chk input{width:18px;min-height:18px;height:18px}
+.warn{border-left:3px solid var(--warn);color:var(--warn);padding:2px 0 2px 12px;font-size:13px;margin:0 0 14px}
+.warn ul{margin:0;padding-left:16px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.lnk{min-height:0;padding:0;border:0;background:none;color:var(--blue);font-size:13px;font-weight:500;text-decoration:underline}
+.gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px}
+.gcard{width:min(380px,100%);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:24px}.gcard h2{margin:0 0 4px}.gcard button{width:100%;margin-top:16px}
+.viewer{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+.scroll{overflow:auto;border-radius:4px}
+@media(max-width:980px){.viewer{position:static;max-height:none}}
+/* papel */
+.paper{background:#fff;color:#0a0a0a;padding:clamp(20px,5vw,56px);font-size:13px;line-height:1.55;position:relative;color-scheme:light}
+.paper .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:3px solid #0055ff;padding-bottom:14px;margin-bottom:20px}
+.paper .top img{width:170px;height:auto}.paper .top div{text-align:right;font-size:11px;color:#4a4a52}
+.paper h1{font-size:20px;margin:0 0 12px;line-height:1.2}
+.paper h2{font-size:14px;margin:18px 0 6px;break-after:avoid}
+.paper p{margin:0 0 8px;orphans:3;widows:3}
+.paper table{width:100%;border-collapse:collapse;margin:10px 0 16px}
+.paper td,.paper th{border:1px solid #cfcfd4;padding:7px 9px;text-align:left;vertical-align:top}
+.paper th{background:#f0f0f2;font-weight:600}.paper tr{break-inside:avoid}
+.paper .k{width:34%;font-weight:600}
+.paper .n{text-align:right;white-space:nowrap}
+.paper .firma{table-layout:fixed}.paper .firma td{height:46px}
+.paper .firmas{break-inside:avoid}
+.paper .falta{background:#fff0c2}
+.paper .anexo{break-before:page;border-top:1px dashed #bbb;margin-top:32px;padding-top:24px}
+.paper .borr{border:1px solid #b00020;color:#b00020;padding:6px 10px;font-weight:600;font-size:12px;margin-bottom:16px}
+.paper .tot{margin-left:auto;width:min(340px,100%)}.paper .tot td{border:0;border-bottom:1px solid #e6e6e6}.paper .tot tr:last-child td{font-weight:700;font-size:15px;border-bottom:0}
+.paper .chico{font-size:11px;color:#4a4a52}
+@page{size:A4;margin:18mm 17mm}
+@media print{:root{color-scheme:light}body{background:#fff}.ed,.tabs,.gate{display:none!important}.app{display:block;padding:0;max-width:none}.viewer{position:static;display:block;max-height:none}.scroll{overflow:visible}.paper{padding:0;font-size:10.5pt}.paper .anexo{border:0;margin:0;padding:0}.paper *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate" hidden><form class="gcard" id="gForm">
+  <h2>Contratos Rocket Room</h2><p class="sub">Uso interno. Es el mismo nombre y PIN del cotizador.</p>
+  <label for="gNom">Tu nombre</label><input id="gNom" autocomplete="name">
+  <label for="gPin">PIN</label><input id="gPin" type="password" inputmode="numeric" autocomplete="current-password">
+  <button class="primary" id="gBtn">Entrar</button><p class="msg" id="gErr" aria-live="polite"></p>
+</form></div>
+<div class="app">
+  <div class="ed">
+    <h1>Contratos Rocket Room</h1>
+    <p class="sub">Elegí un presupuesto guardado, completá los datos y descargá. <a href="/equipo/cotizador/" style="color:var(--blue)">Ir al cotizador</a> · <button type="button" class="lnk" id="bQuien">cambiar usuario</button></p>
+    <div class="panel"><h2>1. Presupuesto</h2>
+      <input type="search" id="bus" placeholder="Buscar por cliente o número" aria-label="Buscar presupuestos">
+      <ul class="list" id="lista"></ul><p class="msg" id="lmsg" aria-live="polite">Cargando…</p>
+    </div>
+    <form id="form" hidden autocomplete="off">
+      <div class="panel"><h2>2. Cliente</h2>
+        <label for="razon">Razón social o nombre y apellido</label><input id="razon">
+        <div class="row"><div><label for="doc">CUIT, CUIL o DNI</label><input id="doc" inputmode="numeric"></div><div><label for="mail">Correo para notificaciones</label><input id="mail" type="email"></div></div>
+        <label for="dom">Domicilio</label><input id="dom">
+        <div class="row"><div><label for="firm">Quién firma (vacío si es una persona)</label><input id="firm"></div><div><label for="cargo">Cargo</label><input id="cargo" placeholder="Ej.: apoderado"></div></div>
+      </div>
+      <div class="panel"><h2>3. Orden de Servicio</h2>
+        <div class="row"><div><label for="ini">Fecha de inicio</label><input id="ini" type="date"></div><div><label for="orden">Orden N.º</label><input id="orden"></div><div><label for="reemp">Reemplaza a la Orden N.º</label><input id="reemp" placeholder="Solo si cambia un plan"></div></div>
+        <div id="diasBox"></div>
+        <div id="rosterBox"><label for="roster">Personas autorizadas (una por línea: nombre y DNI)</label><textarea id="roster"></textarea></div>
+        <div class="row"><div><label for="plazo">Plazo mínimo (meses, 0 = sin plazo)</label><input id="plazo" type="number" min="0" max="36"></div><div><label for="tol">Tolerancia horaria (minutos por turno)</label><input id="tol" type="number" min="0" max="120"></div></div>
+        <div id="salidaBox"><label for="salida">Condiciones de salida anticipada</label><input id="salida"></div>
+        <label for="esp">Condiciones especiales</label><textarea id="esp"></textarea>
+        <label class="chk"><input type="checkbox" id="art"> Incluir la cláusula 12.4 (certificado de ART con no repetición)</label>
+      </div>
+      <div class="panel"><h2>4. Pago (para la proforma)</h2>
+        <label for="banco">Datos para transferir</label><textarea id="banco" placeholder="Banco, titular, CBU y alias"></textarea><p class="hint">Se recuerda en este navegador para los próximos contratos.</p>
+      </div>
+      <div class="warn" id="avisos" role="status"></div>
+      <div class="acts"><button type="button" class="primary" id="bPdf">Descargar PDF</button><button type="button" id="bDoc">Descargar Word</button></div>
+      <p class="hint">Para el PDF, elegí "Guardar como PDF" en la ventana de impresión. Se descarga el documento que estás viendo.</p>
+      <p class="msg" id="msg" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="viewer"><div class="tabs"><button type="button" data-tab="contrato" aria-pressed="true">Contrato</button><button type="button" data-tab="proforma" aria-pressed="false">Factura proforma</button></div>
+    <div class="scroll"><div class="paper" id="paper"><p>Elegí un presupuesto para ver el documento.</p></div></div></div>
+</div>
+<script src="contrato.js"></script>
+<script>
+{
+/* Lee los presupuestos de la misma planilla que el cotizador. El importe sale del total
+   guardado con el presupuesto: esta página no tiene precios propios que actualizar. */
+const API = 'https://script.google.com/macros/s/AKfycbwcy5_zQDfWGk7YZf3CVFt_0tDZh3n5PAUWyyDa2_NBVwv1PUSPcSFrRk3P7od8kyNR/exec';
+const PK = 'rr-cot-pin', NK = 'rr-cot-nombre', BK = 'rr-contratos-banco', DK = 'rr-contrato-';
+const IVA = 0.21, C = window.CONTRATO, E = C.EMPRESA;
+const $ = id => document.getElementById(id);
+const ls = { get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pesos = n => '$' + n.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes'];
+const TURNO = { manana: 'media jornada mañana, de 9 a 13 h', tarde: 'media jornada tarde, de 14 a 18 h', completa: 'jornada completa, de 8 a 20 h' };
+const OFI = { of4: 'Oficina para 4 personas', of6: 'Oficina para 6 personas' };
+const PLAN = { p4: 'Pack 4 accesos', p8: 'Pack 8 accesos', p12: 'Pack 12 accesos', libre: 'Pase libre' };
+const CAMPOS = ['razon', 'doc', 'mail', 'dom', 'firm', 'cargo', 'ini', 'orden', 'reemp', 'roster', 'plazo', 'tol', 'salida', 'esp'];
+let LIST = [], Q = null, TAB = 'contrato', D = {};
+
+/* ---------- fechas (sin horas, para no correrse de día) ---------- */
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return { y, m, d }; };
+const finDeMes = (y, m) => new Date(y, m, 0).getDate();
+const masMeses = (f, n) => { const t = f.y * 12 + f.m - 1 + n, y = Math.floor(t / 12), m = t % 12 + 1; return { y, m, d: Math.min(f.d, finDeMes(y, m)) }; };
+const diaAntes = f => { const x = new Date(f.y, f.m - 1, f.d - 1); return { y: x.getFullYear(), m: x.getMonth() + 1, d: x.getDate() }; };
+const fmt = f => String(f.d).padStart(2, '0') + '/' + String(f.m).padStart(2, '0') + '/' + f.y;
+const num = f => f.y * 10000 + f.m * 100 + f.d;
+const hoy = () => { const x = new Date(); return { y: x.getFullYear(), m: x.getMonth() + 1, d: x.getDate() }; };
+/* Primera Fecha de actualización (1/1, 1/4, 1/7, 1/10) con al menos 3 meses de antigüedad (cláusula 8.4) */
+function primeraActualizacion(ini) {
+  const min = num(masMeses(ini, 3));
+  for (let y = ini.y; ; y++) for (const m of [1, 4, 7, 10]) if (num({ y, m, d: 1 }) >= min) return { y, m, d: 1 };
+}
+
+/* ---------- datos ---------- */
+async function api(p) {
+  const r = await fetch(API + '?' + new URLSearchParams({ pin: ls.get(PK), ...p }));
+  const j = await r.json();
+  if (!j.ok) { const e = new Error(j.error === 'pin' ? 'PIN incorrecto' : j.error); e.code = j.error; throw e; }
+  return j;
+}
+async function cargar() {
+  $('lmsg').textContent = 'Cargando…';
+  try { LIST = (await api({ a: 'list' })).lista || []; $('lmsg').textContent = LIST.length ? '' : 'No hay presupuestos guardados todavía.'; dibujarLista(); }
+  catch (e) { if (e.code === 'pin') return gate('El PIN guardado ya no es válido.'); $('lmsg').textContent = 'No se pudo conectar con la planilla. Revisá la conexión y recargá.'; }
+}
+function dibujarLista() {
+  const q = $('bus').value.toLowerCase().trim(), peso = { aceptado: 0, enviado: 1, perdido: 2 }, nom = { aceptado: 'Aceptado', enviado: 'Enviado', perdido: 'Perdido' };
+  const v = LIST.filter(r => q ? (r.empresa + ' ' + r.numero).toLowerCase().includes(q) : r.estado !== 'perdido').sort((a, b) => (peso[a.estado] ?? 1) - (peso[b.estado] ?? 1));
+  $('lista').innerHTML = v.map(r => '<li><button type="button" data-id="' + esc(r.id) + '" aria-pressed="' + (Q?.id === r.id) + '"><b>' + esc(r.empresa || 'Sin empresa') + '</b>' + esc(r.numero) + ' · ' + (nom[r.estado] || '') + ' · ' + [r.unico ? pesos(r.unico) + ' único' : '', r.mes ? pesos(r.mes) + ' por mes' : ''].filter(Boolean).join(' + ') + '</button></li>').join('');
+}
+const esMensual = it => it.t === 'cw_plan' || it.t === 'equipo' || it.t === 'piso' || (it.t === 'oficina' && it.mod === 'mem') || (it.t === 'libre' && it.per === 'mes');
+const frec = it => it.t === 'oficina' ? +it.frec : +it.dias;
+const vez = n => n + (n == 1 ? ' vez' : ' veces') + ' por semana';
+function describir(it) {
+  const nota = it.nota ? ' (' + it.nota + ')' : '';
+  if (it.t === 'cw_dia') return it.qty + ' × pase por día en el espacio compartido' + nota;
+  if (it.t === 'cw_plan') return it.qty + ' × ' + (PLAN[it.plan] || 'plan') + ' en el espacio compartido' + nota;
+  if (it.t === 'equipo') return 'Cuenta de equipo, ' + it.pers + ' puestos, ' + vez(it.dias) + nota;
+  if (it.t === 'oficina') return OFI[it.of] + ', ' + (it.mod === 'mem' ? vez(it.frec) : it.qty + (it.qty == 1 ? ' día' : ' días')) + ', ' + TURNO[it.jor] + nota;
+  if (it.t === 'piso') return 'Piso 1 completo, ' + vez(it.dias) + nota;
+  return (+it.qty > 1 ? it.qty + ' × ' : '') + (it.concepto || 'Ítem') + (it.detalle ? ', ' + it.detalle : '') + nota;
+}
+async function abrir(id) {
+  $('lmsg').textContent = 'Abriendo…';
+  try {
+    const d = (await api({ a: 'get', id })).doc, r = LIST.find(x => x.id === id);
+    const mens = d.items.filter(esMensual);
+    Q = { id, h: d.h, mes: r.mes, unico: r.unico, mens, unicos: d.items.filter(i => !esMensual(i)), base: mens.filter(i => ['equipo', 'oficina', 'piso'].includes(i.t)), extra: mens.filter(i => ['cw_plan', 'libre'].includes(i.t)) };
+    let prev = {}; try { prev = JSON.parse(ls.get(DK + id)) || {}; } catch (e) {}
+    D = { razon: d.h.empresa || '', firm: d.h.atencion || '', orden: d.h.numero || '', plazo: 0, tol: 0, dias: {}, art: false, ...prev };
+    CAMPOS.forEach(k => { $(k).value = D[k] ?? ''; }); $('art').checked = !!D.art; $('banco').value = ls.get(BK);
+    $('diasBox').innerHTML = Q.base.map((it, i) => '<fieldset style="border:0;padding:0;margin:8px 0 0"><legend style="font-size:13px;color:var(--mute);padding:0">Días fijos: ' + esc(describir(it)) + '</legend><div class="dias">' + DIAS.map(x => '<label><input type="checkbox" data-dia="' + i + '" value="' + x + '"' + ((D.dias[i] || []).includes(x) ? ' checked' : '') + '>' + x + '</label>').join('') + '</div></fieldset>').join('');
+    $('rosterBox').hidden = !Q.base.some(i => i.t === 'equipo');
+    $('form').hidden = false; $('lmsg').textContent = '';
+    TAB = Q.mes ? 'contrato' : 'proforma'; dibujarLista(); ver();
+  } catch (e) { $('lmsg').textContent = 'No se pudo abrir: ' + e.message; }
+}
+
+/* ---------- documentos ---------- */
+const falta = t => '<span class="falta">[' + t + ']</span>';
+const val = (k, t) => (D[k] || '').toString().trim() ? esc(String(D[k]).trim()) : falta(t);
+const neto = t => Math.round(t / (1 + IVA) * 100) / 100;
+const titulo = () => (D.razon || Q.h.numero || 'cliente').replace(/[\\/:*?"<>|]/g, '').trim();
+const borrador = () => C.APROBADO ? '' : '<p class="borr">BORRADOR. Texto pendiente de revisión legal. No firmar.</p>';
+const top = r => '<div class="top"><img src="logo.png" alt="Rocket Room cowork"><div>' + r + '</div></div>';
+function diasTexto(it, i) {
+  const ds = D.dias[i] || [], turno = it.t === 'oficina' ? TURNO[it.jor] : TURNO.completa;
+  return (ds.length ? esc(DIAS.filter(d => ds.includes(d)).join(', ')) : falta('elegir ' + frec(it) + (frec(it) == 1 ? ' día' : ' días'))) + ', ' + turno;
+}
+function contrato() {
+  const ini = D.ini ? parse(D.ini) : null, empresa = (D.firm || '').trim();
+  const cl = C.CLAUSULAS.map(([t, ps]) => '<h2>' + esc(t) + '</h2>' + ps.filter(p => p[0] !== '12.4.' || D.art).map(p => '<p><b>' + p[0] + '</b> ' + esc(p[1]) + '</p>').join('')).join('');
+  const varias = Q.base.length > 1;
+  const f = (k, v) => '<tr><td class="k">' + k + '</td><td>' + v + '</td></tr>';
+  const firmas = fecha => '<div class="firmas"><table class="firma"><tr><th>Por Rocket Room</th><th>Por el Cliente</th></tr><tr><td style="height:auto">' + esc(E.razon) + '<br>' + esc(E.firmante + ', ' + E.cargo) + '</td><td style="height:auto">' + val('razon', 'razón social o nombre') + (empresa ? '<br>' + esc(empresa) + ', ' + val('cargo', 'cargo') : '') + '</td></tr><tr><td>Firma:</td><td>Firma:</td></tr><tr><td>Aclaración:</td><td>Aclaración:</td></tr>' + (fecha ? '<tr><td>Fecha:</td><td>Fecha:</td></tr>' : '') + '</table></div>';
+  const n = neto(Q.mes);
+  return top('Contrato de servicios<br>Orden N.º ' + val('orden', 'número')) + borrador() + '<h1>Contrato de servicios de espacio de trabajo</h1>' +
+    '<p>Entre <b>' + esc(E.razon) + '</b>, CUIT ' + E.cuit + ', representada en este acto por ' + esc(E.firmante) + ' en su carácter de ' + esc(E.cargo) + ', con domicilio constituido en ' + esc(E.domicilio) + ' (en adelante, "Rocket Room"); y</p>' +
+    '<p><b>' + val('razon', 'razón social o nombre') + '</b>, CUIT/CUIL/DNI ' + val('doc', 'CUIT, CUIL o DNI') + (empresa ? ', representada en este acto por ' + esc(empresa) + ', en su carácter de ' + val('cargo', 'cargo') : '') + ', con domicilio en ' + val('dom', 'domicilio') + ' (en adelante, "el Cliente");</p>' +
+    '<p>convienen celebrar el presente contrato de prestación de servicios de espacio de trabajo (el "Contrato"), sujeto a las cláusulas siguientes.</p>' + cl +
+    '<div class="firmas"><h2>Firmas</h2><p>En Olivos, a los ______ días del mes de ________________ de ________, se firman dos ejemplares de un mismo tenor y a un solo efecto.</p>' + firmas(false) + '</div>' +
+    '<div class="anexo">' + borrador() + '<h1>Anexo I. Orden de Servicio</h1><table>' +
+      f('Orden N.º', val('orden', 'número') + (D.reemp ? ' (reemplaza a la Orden N.º ' + esc(D.reemp) + ')' : '')) +
+      f('Cliente', val('razon', 'razón social o nombre') + ', CUIT/CUIL/DNI ' + val('doc', 'CUIT, CUIL o DNI')) +
+      f('Correo para notificaciones', val('mail', 'correo')) +
+      f('Fecha de inicio', ini ? fmt(ini) + ' (inicio del primer Período)' : falta('fecha')) +
+      f('Modalidad', Q.base.length ? Q.base.map(i => esc(i.t === 'oficina' ? OFI[i.of] : i.t === 'equipo' ? 'Cuenta de equipo, días fijos, ' + i.pers + ' puestos' : 'Piso 1 completo')).join('<br>') : falta('sin oficina ni cuenta de equipo en el presupuesto')) +
+      f('Días y turnos', Q.base.length ? Q.base.map((it, i) => (varias ? esc(it.t === 'oficina' ? OFI[it.of] : it.t === 'equipo' ? 'Cuenta de equipo' : 'Piso 1') + ': ' : '') + diasTexto(it, i)).join('<br>') : 'Según el plan') +
+      (Q.base.some(i => i.t === 'equipo') ? f('Personas autorizadas (Roster)', (D.roster || '').trim() ? esc(D.roster.trim()).replace(/\n/g, '<br>') : falta('nombre y DNI de cada persona')) : '') +
+      f('Abono mensual', '<b>' + pesos(n) + ' más IVA</b><br>Total con IVA 21%: ' + pesos(Q.mes)) +
+      f('Primera actualización', ini ? fmt(primeraActualizacion(ini)) + ' (cláusula 8.4)' : falta('se calcula con la fecha de inicio')) +
+      f('Plazo mínimo', +D.plazo > 0 ? D.plazo + (D.plazo == 1 ? ' mes' : ' meses') + '. Salida anticipada: ' + val('salida', 'condiciones') : 'Sin plazo mínimo') +
+      f('Tolerancia horaria', +D.tol > 0 ? D.tol + ' minutos por turno' : 'No pactada') +
+      f('Servicios adicionales', Q.extra.length ? Q.extra.map(i => esc(describir(i))).join('<br>') + '<br>Incluidos en el Abono mensual.' : 'Ninguno') +
+      f('Condiciones especiales', (D.esp || '').trim() ? esc(D.esp.trim()).replace(/\n/g, '<br>') : 'Ninguna') + '</table>' + firmas(true) + '</div>';
+}
+function proforma() {
+  const ini = D.ini ? parse(D.ini) : null, tot = Q.mes + Q.unico, n = neto(tot), filas = [];
+  const li = a => a.map(i => esc(describir(i))).join('<br>');
+  if (Q.mes) filas.push(['<b>Abono mensual, primer Período</b> ' + (ini ? 'del ' + fmt(ini) + ' al ' + fmt(diaAntes(masMeses(ini, 1))) : falta('fecha de inicio')) + '<br>' + li(Q.mens), Q.mes]);
+  if (Q.unico) filas.push(['<b>Pago único</b><br>' + li(Q.unicos), Q.unico]);
+  /* el último renglón absorbe el redondeo para que la suma dé el neto total */
+  let ac = 0; const nets = filas.map((x, i) => { const v = i === filas.length - 1 ? n - ac : neto(x[1]); ac += v; return v; });
+  return top('Proforma N.º ' + esc(Q.h.numero || '') + '<br>Emitida el ' + fmt(hoy())) + '<h1>Factura proforma</h1><p class="borr">Documento no válido como factura. La factura fiscal se emite por separado.</p>' +
+    '<table><tr><th>Emite</th><th>Cliente</th></tr><tr><td>' + esc(E.razon) + '<br>CUIT ' + E.cuit + '<br>Paraná 3580, Olivos<br>' + E.mail + '</td><td>' + val('razon', 'razón social o nombre') + '<br>CUIT/CUIL/DNI ' + val('doc', 'CUIT, CUIL o DNI') + '<br>' + val('dom', 'domicilio') + '<br>' + val('mail', 'correo') + '</td></tr></table>' +
+    '<table><tr><th>Concepto</th><th class="n">Neto</th></tr>' + filas.map((x, i) => '<tr><td>' + x[0] + '</td><td class="n">' + pesos(nets[i]) + '</td></tr>').join('') + '</table>' +
+    '<table class="tot"><tr><td>Neto</td><td class="n">' + pesos(n) + '</td></tr><tr><td>IVA 21%</td><td class="n">' + pesos(tot - n) + '</td></tr><tr><td>Total a pagar</td><td class="n">' + pesos(tot) + '</td></tr></table>' +
+    '<h2>Forma de pago</h2><p>Por adelantado' + (Q.mes && ini ? ', antes del ' + fmt(ini) : '') + ', por MercadoPago o transferencia bancaria.</p><p>' + (($('banco').value || '').trim() ? esc($('banco').value.trim()).replace(/\n/g, '<br>') : falta('datos para transferir')) + '</p>' +
+    '<p class="chico">Importes en pesos argentinos. Corresponde a la cotización ' + esc(Q.h.numero || '') + '.</p>';
+}
+function avisos() {
+  const a = [];
+  Q.base.forEach((it, i) => { const c = (D.dias[i] || []).length; if (c && c !== frec(it)) a.push('Elegiste ' + c + (c == 1 ? ' día' : ' días') + ' y el presupuesto es de ' + frec(it) + ' por semana.'); });
+  if (Q.mes && !Q.base.length) a.push('Este presupuesto no tiene oficina ni cuenta de equipo. Los packs individuales van con los Términos y Condiciones, sin contrato.');
+  if (Q.base.some(i => i.t === 'piso')) a.push('El contrato todavía no contempla el piso completo: las cláusulas 1.2 y 4.1 dicen que no hay uso exclusivo. Consultalo con el abogado antes de usarlo.');
+  if (Q.h.fecha) { const x = parse(Q.h.fecha), v = new Date(x.y, x.m - 1, x.d + (+Q.h.validez || 15)); if (v < new Date(new Date().toDateString())) a.push('La cotización venció. Confirmá que el precio siga siendo el de lista.'); }
+  if (!Q.mes) a.push('Es un pago único: corresponde solo la proforma, sin contrato.');
+  const n = $('paper').querySelectorAll('.falta').length; if (n) a.push('Faltan datos: están marcados en amarillo en el documento.');
+  return a;
+}
+function ver() {
+  if (!Q) return;
+  document.querySelectorAll('[data-tab]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.tab === TAB); if (b.dataset.tab === 'contrato') b.disabled = !Q.mes; });
+  $('salidaBox').hidden = !(+D.plazo > 0);
+  $('paper').innerHTML = TAB === 'contrato' ? contrato() : proforma();
+  const a = avisos(); $('avisos').hidden = !a.length; $('avisos').innerHTML = '<ul>' + a.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+}
+$('form').addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.dia != null) D.dias[t.dataset.dia] = [...document.querySelectorAll('[data-dia="' + t.dataset.dia + '"]:checked')].map(x => x.value);
+  else if (t.id === 'art') D.art = t.checked;
+  else if (t.id === 'banco') ls.set(BK, t.value);
+  else D[t.id] = t.value;
+  ls.set(DK + Q.id, JSON.stringify(D)); ver();
+});
+$('form').addEventListener('submit', e => e.preventDefault());
+$('bus').addEventListener('input', dibujarLista);
+$('lista').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) abrir(b.dataset.id); });
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b && Q) { TAB = b.dataset.tab; ver(); } });
+const nombre = () => (TAB === 'contrato' ? 'Contrato' : 'Proforma') + ' Rocket Room - ' + titulo();
+$('bPdf').addEventListener('click', () => { const t = document.title; document.title = nombre(); window.print(); document.title = t; });
+$('bDoc').addEventListener('click', () => {
+  const x = $('paper').cloneNode(true); x.querySelectorAll('img').forEach(i => i.remove());
+  x.querySelectorAll('.falta').forEach(s => { s.style.background = '#fff0c2'; });
+  /* Word ignora parte del CSS: bordes, anchos y saltos de página van como atributos */
+  x.querySelectorAll('table').forEach(t => { t.setAttribute('border', '1'); t.setAttribute('width', '100%'); t.setAttribute('cellpadding', '5'); t.setAttribute('cellspacing', '0'); });
+  x.querySelectorAll('.firma th').forEach(t => t.setAttribute('width', '50%'));
+  x.querySelectorAll('.k').forEach(t => t.setAttribute('width', '34%'));
+  x.querySelectorAll('.anexo').forEach(d => d.insertAdjacentHTML('beforebegin', '<br clear="all" style="page-break-before:always">'));
+  const css = 'body{font-family:Calibri,Arial,sans-serif;font-size:11pt}h1{font-size:16pt}h2{font-size:12pt}table{width:100%;border-collapse:collapse}td,th{border:1px solid #bbb;padding:5pt;text-align:left;vertical-align:top}.n{text-align:right}.borr{color:#b00020;font-weight:bold}@page{size:A4;margin:2cm}';
+  const u = URL.createObjectURL(new Blob(['\ufeff<html><head><meta charset="utf-8"><title>' + esc(nombre()) + '</title><style>' + css + '</style></head><body>' + x.innerHTML + '</body></html>'], { type: 'application/msword' }));
+  const a = document.createElement('a'); a.href = u; a.download = nombre() + '.doc'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+  $('msg').textContent = 'Word descargado.';
+});
+/* ---------- entrada con PIN (compartida con el cotizador) ---------- */
+function gate(err) { $('gate').hidden = false; $('gErr').textContent = err || ''; $('gNom').value = ls.get(NK); $('gPin').value = ''; }
+$('gForm').addEventListener('submit', async e => {
+  e.preventDefault(); const nom = $('gNom').value.trim(), pin = $('gPin').value.trim();
+  if (!nom || !pin) { $('gErr').textContent = 'Completá tu nombre y el PIN.'; return; }
+  $('gBtn').disabled = true; $('gErr').textContent = 'Verificando…'; ls.set(PK, pin); ls.set(NK, nom);
+  try { await api({ a: 'list' }); $('gate').hidden = true; cargar(); }
+  catch (err) { $('gErr').textContent = err.code === 'pin' ? 'PIN incorrecto.' : 'No se pudo conectar. Probá de nuevo.'; ls.set(PK, ''); }
+  $('gBtn').disabled = false;
+});
+$('bQuien').addEventListener('click', () => gate(''));
+if (!ls.get(PK) || !ls.get(NK)) gate(''); else cargar();
+}
+</script>
+</body>
+</html>
